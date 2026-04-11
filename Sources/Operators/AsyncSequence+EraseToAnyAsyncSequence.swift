@@ -31,15 +31,15 @@ public struct AnyAsyncSequence<Element>: AsyncSequence {
 public struct AnyAsyncIterator<Element>: AsyncIteratorProtocol {
   public typealias Element = Element
 
-  private let nextClosure: () async throws -> Element?
+  private let nextClosure: () async -> Element?
 
   public init<Base: AsyncIteratorProtocol>(base: Base) where Base.Element == Element {
     var mutableBase = base
-    self.nextClosure = { try await mutableBase.next() }
+    self.nextClosure = { try? await mutableBase.next() }
   }
 
-  public mutating func next() async throws -> Element? {
-    try await self.nextClosure()
+  public mutating func next() async -> Element? {
+    await self.nextClosure()
   }
 }
 
