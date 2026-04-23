@@ -49,6 +49,10 @@ public final class AsyncPassthroughSubject<Element: Sendable>: AsyncSubject {
     )
   }
 
+  deinit {
+    send(.finished)
+  }
+
   /// Sends a value to all consumers
   /// - Parameter element: the value to send
   public func send(_ element: Element) {

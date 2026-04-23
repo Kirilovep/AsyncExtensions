@@ -50,6 +50,10 @@ public final class AsyncThrowingPassthroughSubject<Element, Failure: Error>: Asy
     )
   }
 
+  deinit {
+    send(.finished)
+  }
+
   /// Sends a value to all consumers
   /// - Parameter element: the value to send
   public func send(_ element: Element) {

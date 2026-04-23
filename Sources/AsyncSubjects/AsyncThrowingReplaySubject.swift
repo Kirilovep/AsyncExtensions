@@ -42,6 +42,10 @@ public final class AsyncThrowingReplaySubject<Element, Failure: Error>: AsyncSub
     )
   }
 
+  deinit {
+    send(.finished)
+  }
+
   /// Sends a value to all consumers
   /// - Parameter element: the value to send
   public func send(_ element: Element) {

@@ -96,6 +96,10 @@ public final class AsyncThrowingBufferedChannel<Element, Failure: Error>: AsyncS
     self.state = ManagedCriticalState(.initial)
   }
 
+  deinit {
+    finish()
+  }
+
   func generateId() -> Int {
     self.ids.withCriticalRegion { ids in
       ids += 1

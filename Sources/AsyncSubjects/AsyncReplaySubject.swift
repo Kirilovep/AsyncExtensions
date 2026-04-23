@@ -43,6 +43,10 @@ public final class AsyncReplaySubject<Element>: AsyncSubject where Element: Send
     )
   }
 
+  deinit {
+    send(.finished)
+  }
+
   /// Sends a value to all consumers
   /// - Parameter element: the value to send
   public func send(_ element: Element) {

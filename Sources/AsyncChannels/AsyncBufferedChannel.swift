@@ -85,6 +85,10 @@ public final class AsyncBufferedChannel<Element: Sendable>: AsyncSequence, Senda
     self.state = ManagedCriticalState(.initial)
   }
 
+  deinit {
+    finish()
+  }
+
   func generateId() -> Int {
     self.ids.withCriticalRegion { ids in
       ids += 1
